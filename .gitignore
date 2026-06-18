@@ -1,0 +1,55 @@
+# Delphi compiled output
+*.dcu
+*.dcp
+*.dcpil
+*.dpu
+*.exe
+*.dll
+*.bpl
+*.bpi
+*.lib
+*.res
+*.map
+*.drc
+*.identcache
+*.vlb
+*.local
+*.stat
+
+# Build output directories
+Win32/
+Win64/
+OSX32/
+OSX64/
+Android/
+iOSDevice32/
+iOSDevice64/
+iOSSimulator/
+Linux64/
+
+# History and backup
+__history/
+__recovery/
+*.~*
+*.bak
+*.old
+*.save*.pas
+*.new.pas
+
+# IDE files
+*.dsk
+*.todo
+*.tvsconfig
+*.deployproj
+
+# Temporary / scratch files
+*.txt
+*.pdf
+deepseek_*.txt
+dfm.txt
+pas.txt
+importacao_*.pas
+
+# Scripts temporários
+commit_whatsapp.bat
+commit_whatsapp.ps1

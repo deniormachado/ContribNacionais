@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{0AA5F563-F2B1-4A45-AEFD-CB5B81C5B51D}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="ContribNacionais.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\Utils\LeituraCSV\LeituraCSV.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="ContribNacionais">
+        <MSBuild Projects="ContribNacionais.dproj"/>
+    </Target>
+    <Target Name="ContribNacionais:Clean">
+        <MSBuild Projects="ContribNacionais.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ContribNacionais:Make">
+        <MSBuild Projects="ContribNacionais.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="LeituraCSV">
+        <MSBuild Projects="..\Utils\LeituraCSV\LeituraCSV.dproj"/>
+    </Target>
+    <Target Name="LeituraCSV:Clean">
+        <MSBuild Projects="..\Utils\LeituraCSV\LeituraCSV.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="LeituraCSV:Make">
+        <MSBuild Projects="..\Utils\LeituraCSV\LeituraCSV.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="ContribNacionais;LeituraCSV"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="ContribNacionais:Clean;LeituraCSV:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="ContribNacionais:Make;LeituraCSV:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
